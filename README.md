@@ -1,4 +1,4 @@
-# cdc-streaming-pipeline
+# CDC-Pipeline
 
 Real-time **Change Data Capture (CDC)** from PostgreSQL to Snowflake: every insert, update and delete in the source database is captured by **Debezium**, streamed through **Kafka**, and applied in Snowflake as upserts with **SCD Type 2** history. Debezium and Kafka run locally with **Docker Compose**.
 
