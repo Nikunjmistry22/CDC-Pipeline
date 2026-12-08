@@ -1,0 +1,6 @@
+.env
+*.p8
+*.pem
+__pycache__/
+.venv/
+data/
