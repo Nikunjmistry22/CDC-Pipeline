@@ -139,9 +139,10 @@
   <!-- tasks + warehouse -->
   <rect x="1100" y="430" width="460" height="54" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.4"/>
   <text x="1330" y="452" font-size="12.5" font-weight="600" text-anchor="middle" fill="#24292F">Tasks · every 1 min WHEN SYSTEM$STREAM_HAS_DATA</text>
-  <text x="1330" y="471" font-size="11" text-anchor="middle" fill="#57606A">MERGE_CUSTOMERS_TASK · APPLY_CUSTOMERS_SCD2_TASK (created suspended)</text>
+  <text x="1330" y="471" font-size="11" text-anchor="middle" fill="#57606A">MERGE + SCD2 tasks · created suspended</text>
   <path d="M1470,430 L1470,388" fill="none" stroke="#8C959F" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrowGrey)"/>
-  <text x="1330" y="512" font-size="11" text-anchor="middle" fill="#57606A">Warehouse CDC_WH · STANDARD XS · auto-suspend 60 s · role CDC_ROLE · user CDC_CONNECTOR (key-pair)</text>
+  <text x="1330" y="510" font-size="11" text-anchor="middle" fill="#57606A">Warehouse CDC_WH · STANDARD XS · auto-suspend 60 s</text>
+  <text x="1330" y="527" font-size="11" text-anchor="middle" fill="#57606A">role CDC_ROLE · service user CDC_CONNECTOR (key-pair)</text>
 
   <!-- legend -->
   <line x1="30" y1="612" x2="70" y2="612" stroke="#24292F" stroke-width="1.5" marker-end="url(#arrow)"/>
