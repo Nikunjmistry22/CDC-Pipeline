@@ -22,7 +22,8 @@ CREATE TABLE IF NOT EXISTS HISTORY.CUSTOMERS_SCD2 (
 
 -- History gets its own stream, separate from staging's.
 CREATE STREAM IF NOT EXISTS RAW.CUSTOMERS_RAW_HIST_STREAM
-  ON TABLE RAW.CUSTOMERS_RAW APPEND_ONLY = TRUE;
+  ON TABLE RAW.CUSTOMERS_RAW APPEND_ONLY = TRUE
+  SHOW_INITIAL_ROWS = TRUE;  -- first read also returns rows already in RAW
 
 -- Work table holding one batch of events while we apply it.
 CREATE TRANSIENT TABLE IF NOT EXISTS HISTORY.CUSTOMERS_BATCH (

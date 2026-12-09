@@ -21,7 +21,8 @@ CREATE TABLE IF NOT EXISTS STAGING.CUSTOMERS (
 -- A stream remembers which RAW rows this consumer has already processed.
 -- Each consumer (staging here, history in 03) needs its OWN stream.
 CREATE STREAM IF NOT EXISTS RAW.CUSTOMERS_RAW_STG_STREAM
-  ON TABLE RAW.CUSTOMERS_RAW APPEND_ONLY = TRUE;
+  ON TABLE RAW.CUSTOMERS_RAW APPEND_ONLY = TRUE
+  SHOW_INITIAL_ROWS = TRUE;  -- first read also returns rows already in RAW
 
 -- Apply new events. Only the LATEST event per id matters for current state.
 -- Running this MERGE consumes the stream (its offset moves forward).
