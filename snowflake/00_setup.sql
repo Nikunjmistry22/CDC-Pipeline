@@ -19,7 +19,8 @@ CREATE ROLE IF NOT EXISTS CDC_ROLE;
 GRANT ROLE CDC_ROLE TO ROLE SYSADMIN;
 
 -- Let you (the person running this) use the role too.
-SET my_user = CURRENT_USER();
+-- Quoted so a lowercase user name keeps its case (IDENTIFIER would uppercase it).
+SET my_user = '"' || CURRENT_USER() || '"';
 GRANT ROLE CDC_ROLE TO USER IDENTIFIER($my_user);
 
 CREATE DATABASE IF NOT EXISTS CDC_DB;
