@@ -4,7 +4,7 @@ Real-time **Change Data Capture (CDC)** from PostgreSQL to Snowflake: every inse
 
 > **Status:** end to end working for CUSTOMERS (Postgres → Kafka → Snowflake RAW → STAGING + SCD2 HISTORY). ORDERS staging/history is the next exercise.
 >
-> Learning material: [docs/WHAT_WAS_BUILT.md](docs/WHAT_WAS_BUILT.md) (walkthrough) · [docs/QUESTIONNAIRE.md](docs/QUESTIONNAIRE.md) (questions, scenarios, trade-offs)
+> Learning material: [docs/WHAT_WAS_BUILT.md](docs/WHAT_WAS_BUILT.md) (walkthrough)
 
 ## Architecture
 
