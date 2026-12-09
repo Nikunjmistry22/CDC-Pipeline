@@ -6,7 +6,10 @@ USE ROLE ACCOUNTADMIN;
 
 -- Small warehouse that sleeps after 60 s idle (only the MERGE / SCD2 steps use it;
 -- the Kafka connector's streaming ingest does not need a warehouse).
+-- WAREHOUSE_TYPE is explicit: some accounts default new warehouses to ADAPTIVE,
+-- which ignores WAREHOUSE_SIZE and AUTO_SUSPEND.
 CREATE WAREHOUSE IF NOT EXISTS CDC_WH
+  WAREHOUSE_TYPE = 'STANDARD'
   WAREHOUSE_SIZE = XSMALL
   AUTO_SUSPEND = 60
   AUTO_RESUME = TRUE
