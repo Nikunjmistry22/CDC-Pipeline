@@ -10,32 +10,7 @@ Real-time **Change Data Capture (CDC)** from PostgreSQL to Snowflake: every inse
 
 ![CDC-Pipeline architecture](docs/architecture.svg)
 
-<details>
-<summary>Same flow as a Mermaid diagram</summary>
 
-```mermaid
-flowchart LR
-    APP["Source app"] --> PG
-    subgraph CS["GitHub Codespace · Docker Compose"]
-        PG[("PostgreSQL 16<br/>wal_level = logical")]
-        DBZ["Debezium<br/>PostgreSQL connector"]
-        K[("Apache Kafka<br/>one topic per table")]
-        SINK["Snowflake Kafka<br/>sink connector v4"]
-    end
-    subgraph SF["Snowflake · CDC_DB"]
-        RAW[("RAW<br/>change events")]
-        STG["STAGING<br/>MERGE = current state"]
-        HIST["HISTORY<br/>SCD Type 2"]
-    end
-    PG -->|"WAL via logical<br/>replication slot"| DBZ
-    DBZ -->|"JSON events"| K
-    K --> SINK
-    SINK -->|"Snowpipe Streaming"| RAW
-    RAW -->|"stream _STG"| STG
-    RAW -->|"stream _HIST"| HIST
-```
-
-</details>
 
 ## How it works
 
