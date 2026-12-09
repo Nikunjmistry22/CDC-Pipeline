@@ -2,34 +2,40 @@
 
 Real-time **Change Data Capture (CDC)** from PostgreSQL to Snowflake: every insert, update and delete in the source database is captured by **Debezium**, streamed through **Kafka**, and applied in Snowflake as upserts with **SCD Type 2** history. Postgres, Kafka and Debezium run with **Docker Compose**, in a **GitHub Codespace** (nothing to install) or on your own machine.
 
-> **Status: in progress.** Infrastructure, connectors and the CUSTOMERS staging/SCD2 logic are in place; ORDERS is the next exercise.
+> **Status:** end to end working for CUSTOMERS (Postgres → Kafka → Snowflake RAW → STAGING + SCD2 HISTORY). ORDERS staging/history is the next exercise.
+>
+> Learning material: [docs/WHAT_WAS_BUILT.md](docs/WHAT_WAS_BUILT.md) (walkthrough) · [docs/QUESTIONNAIRE.md](docs/QUESTIONNAIRE.md) (questions, scenarios, trade-offs)
 
 ## Architecture
 
+![CDC-Pipeline architecture](docs/architecture.svg)
+
+<details>
+<summary>Same flow as a Mermaid diagram</summary>
+
 ```mermaid
 flowchart LR
-    subgraph SRC["Source"]
-        PG[("PostgreSQL<br/>wal_level = logical")]
-    end
-
-    subgraph DOCKER["Docker Compose"]
-        DBZ["Debezium<br/>PostgreSQL connector<br/>(Kafka Connect)"]
+    APP["Source app"] --> PG
+    subgraph CS["GitHub Codespace · Docker Compose"]
+        PG[("PostgreSQL 16<br/>wal_level = logical")]
+        DBZ["Debezium<br/>PostgreSQL connector"]
         K[("Apache Kafka<br/>one topic per table")]
-        SINK["Snowflake Kafka<br/>sink connector"]
+        SINK["Snowflake Kafka<br/>sink connector v4"]
     end
-
-    subgraph SF["Snowflake"]
+    subgraph SF["Snowflake · CDC_DB"]
         RAW[("RAW<br/>change events")]
-        STG["STAGING<br/>MERGE upserts"]
+        STG["STAGING<br/>MERGE = current state"]
         HIST["HISTORY<br/>SCD Type 2"]
     end
-
     PG -->|"WAL via logical<br/>replication slot"| DBZ
-    DBZ -->|"insert / update / delete<br/>events"| K
+    DBZ -->|"JSON events"| K
     K --> SINK
-    SINK --> RAW
-    RAW --> STG --> HIST
+    SINK -->|"Snowpipe Streaming"| RAW
+    RAW -->|"stream _STG"| STG
+    RAW -->|"stream _HIST"| HIST
 ```
+
+</details>
 
 ## How it works
 
@@ -37,7 +43,7 @@ flowchart LR
 2. **Stream**: each change becomes an event (`op` = c/u/d, `before`, `after`, source LSN and timestamp) on a Kafka topic per table.
 3. **Load**: the Snowflake Kafka connector lands events in a RAW table as they arrive.
 4. **Apply**: a `MERGE` turns events into current-state upserts (deletes included), and an SCD Type 2 table keeps the full change history.
-5. **Schema changes**: new source columns are picked up from the event schema and added downstream.
+5. **Schema changes**: RAW stores each event as VARIANT JSON, so new source columns arrive without breaking ingestion; STAGING/HISTORY need a column added to use them.
 
 ## Tech stack
 

@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" width="1600" height="640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#24292F"/>
+    </marker>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8C959F"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="1600" height="640" fill="#FFFFFF"/>
+  <rect x="1" y="1" width="1598" height="638" fill="none" stroke="#24292F" stroke-width="1.5"/>
+
+  <!-- title -->
+  <text x="30" y="44" font-size="22" font-weight="700" fill="#24292F">CDC-Pipeline</text>
+  <text x="185" y="44" font-size="16" fill="#57606A">PostgreSQL → Debezium → Kafka → Snowflake (RAW → STAGING / SCD2 HISTORY)</text>
+
+  <!-- ============ source ============ -->
+  <circle cx="80" cy="255" r="28" fill="#F6F8FA" stroke="#24292F" stroke-width="1.5"/>
+  <text x="80" y="262" font-size="20" text-anchor="middle" fill="#24292F">⚙</text>
+  <text x="80" y="305" font-size="13" font-weight="600" text-anchor="middle" fill="#24292F">Source app</text>
+  <text x="80" y="322" font-size="11" text-anchor="middle" fill="#57606A">simulate-changes.sh</text>
+  <line x1="108" y1="255" x2="183" y2="255" stroke="#24292F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="146" y="246" font-size="11" text-anchor="middle" fill="#57606A">SQL</text>
+
+  <!-- ============ Codespace / Docker Compose group ============ -->
+  <rect x="150" y="80" width="880" height="500" rx="12" fill="none" stroke="#6E7781" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <text x="170" y="106" font-size="14" font-weight="600" fill="#24292F">GitHub Codespace · Docker Compose</text>
+
+  <!-- Postgres (cylinder) -->
+  <path d="M185,182 a85,14 0 0,1 170,0 v128 a85,14 0 0,1 -170,0 z" fill="#E8F0F8" stroke="#336791" stroke-width="1.8"/>
+  <path d="M185,182 a85,14 0 0,0 170,0" fill="none" stroke="#336791" stroke-width="1.8"/>
+  <text x="270" y="222" font-size="14" font-weight="700" text-anchor="middle" fill="#336791">PostgreSQL 16</text>
+  <text x="270" y="242" font-size="12" text-anchor="middle" fill="#24292F">db: shop</text>
+  <text x="270" y="260" font-size="12" text-anchor="middle" fill="#24292F">customers · orders</text>
+  <text x="270" y="278" font-size="11" text-anchor="middle" fill="#57606A">wal_level = logical</text>
+  <text x="270" y="295" font-size="11" text-anchor="middle" fill="#57606A">REPLICA IDENTITY FULL</text>
+  <rect x="185" y="345" width="170" height="26" rx="5" fill="#FFFFFF" stroke="#336791"/>
+  <text x="270" y="362" font-size="11" text-anchor="middle" fill="#24292F">publication cdc_pub</text>
+  <rect x="185" y="378" width="170" height="26" rx="5" fill="#FFFFFF" stroke="#336791"/>
+  <text x="270" y="395" font-size="11" text-anchor="middle" fill="#24292F">replication slot cdc_slot</text>
+
+  <!-- arrow Postgres -> Debezium -->
+  <line x1="355" y1="250" x2="438" y2="250" stroke="#24292F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="397" y="241" font-size="11" text-anchor="middle" fill="#57606A">WAL</text>
+  <text x="397" y="266" font-size="11" text-anchor="middle" fill="#57606A">pgoutput</text>
+
+  <!-- Debezium -->
+  <rect x="440" y="190" width="170" height="120" rx="8" fill="#EEF8E6" stroke="#5E9E2A" stroke-width="1.8"/>
+  <text x="525" y="222" font-size="14" font-weight="700" text-anchor="middle" fill="#3F6E1B">Debezium 3.7</text>
+  <text x="525" y="242" font-size="12" text-anchor="middle" fill="#24292F">PostgreSQL connector</text>
+  <text x="525" y="260" font-size="11" text-anchor="middle" fill="#57606A">source connector</text>
+  <text x="525" y="278" font-size="11" text-anchor="middle" fill="#57606A">snapshot (op=r) → stream</text>
+  <text x="525" y="295" font-size="11" text-anchor="middle" fill="#57606A">topic.prefix = cdc</text>
+
+  <!-- arrow Debezium -> Kafka -->
+  <line x1="610" y1="250" x2="678" y2="250" stroke="#24292F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="644" y="241" font-size="11" text-anchor="middle" fill="#57606A">JSON</text>
+  <text x="644" y="266" font-size="11" text-anchor="middle" fill="#57606A">events</text>
+
+  <!-- Kafka -->
+  <rect x="680" y="170" width="150" height="160" rx="8" fill="#F2F2F2" stroke="#24292F" stroke-width="1.8"/>
+  <text x="755" y="198" font-size="14" font-weight="700" text-anchor="middle" fill="#24292F">Apache Kafka 4</text>
+  <text x="755" y="216" font-size="11" text-anchor="middle" fill="#57606A">KRaft · 1 broker</text>
+  <rect x="690" y="230" width="130" height="24" rx="12" fill="#FFFFFF" stroke="#24292F"/>
+  <text x="755" y="246" font-size="10.5" text-anchor="middle" fill="#24292F">cdc.public.customers</text>
+  <rect x="690" y="262" width="130" height="24" rx="12" fill="#FFFFFF" stroke="#24292F"/>
+  <text x="755" y="278" font-size="10.5" text-anchor="middle" fill="#24292F">cdc.public.orders</text>
+  <text x="755" y="310" font-size="10.5" text-anchor="middle" fill="#57606A">key = primary key</text>
+
+  <!-- arrow Kafka -> Sink -->
+  <line x1="830" y1="250" x2="863" y2="250" stroke="#24292F" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Snowflake sink connector -->
+  <rect x="865" y="190" width="145" height="120" rx="8" fill="#E6F6FD" stroke="#29B5E8" stroke-width="1.8"/>
+  <text x="937" y="222" font-size="14" font-weight="700" text-anchor="middle" fill="#11567F">Snowflake</text>
+  <text x="937" y="242" font-size="12" text-anchor="middle" fill="#24292F">Kafka connector</text>
+  <text x="937" y="260" font-size="11" text-anchor="middle" fill="#57606A">sink · v4.5.0</text>
+  <text x="937" y="278" font-size="11" text-anchor="middle" fill="#57606A">schematization off</text>
+  <text x="937" y="295" font-size="11" text-anchor="middle" fill="#57606A">topic → table map</text>
+
+  <!-- Kafka UI -->
+  <rect x="680" y="360" width="150" height="40" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.4"/>
+  <text x="755" y="385" font-size="12" text-anchor="middle" fill="#24292F">Kafka UI :8080</text>
+  <line x1="755" y1="360" x2="755" y2="332" stroke="#8C959F" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrowGrey)"/>
+
+  <!-- Kafka Connect worker band -->
+  <rect x="440" y="440" width="570" height="44" rx="8" fill="#FBFBFB" stroke="#8C959F" stroke-width="1.4"/>
+  <text x="725" y="460" font-size="12.5" font-weight="600" text-anchor="middle" fill="#24292F">Kafka Connect worker · REST :8083</text>
+  <text x="725" y="477" font-size="11" text-anchor="middle" fill="#57606A">runs both connectors · state in _connect_configs / _connect_offsets / _connect_status</text>
+  <line x1="525" y1="440" x2="525" y2="312" stroke="#8C959F" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrowGrey)"/>
+  <line x1="937" y1="440" x2="937" y2="312" stroke="#8C959F" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrowGrey)"/>
+  <text x="725" y="512" font-size="11" text-anchor="middle" fill="#57606A">secrets from .env via ${env:…} config provider · never in connector JSON</text>
+
+  <!-- ============ Snowflake group ============ -->
+  <rect x="1070" y="80" width="510" height="500" rx="12" fill="#F4FBFE" stroke="#29B5E8" stroke-width="1.5"/>
+  <text x="1090" y="106" font-size="14" font-weight="600" fill="#11567F">Snowflake · CDC_DB</text>
+
+  <!-- arrow Sink -> RAW -->
+  <line x1="1010" y1="250" x2="1098" y2="250" stroke="#24292F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1054" y="228" font-size="11" text-anchor="middle" fill="#57606A">Snowpipe</text>
+  <text x="1054" y="242" font-size="11" text-anchor="middle" fill="#57606A">Streaming</text>
+  <text x="1054" y="266" font-size="11" text-anchor="middle" fill="#57606A">key-pair JWT</text>
+
+  <!-- RAW -->
+  <rect x="1100" y="180" width="170" height="140" rx="8" fill="#FFFFFF" stroke="#29B5E8" stroke-width="1.8"/>
+  <text x="1185" y="208" font-size="14" font-weight="700" text-anchor="middle" fill="#11567F">RAW</text>
+  <text x="1185" y="228" font-size="12" text-anchor="middle" fill="#24292F">CUSTOMERS_RAW</text>
+  <text x="1185" y="246" font-size="12" text-anchor="middle" fill="#24292F">ORDERS_RAW</text>
+  <text x="1185" y="268" font-size="10.5" text-anchor="middle" fill="#57606A">RECORD_METADATA</text>
+  <text x="1185" y="284" font-size="10.5" text-anchor="middle" fill="#57606A">RECORD_CONTENT</text>
+  <text x="1185" y="304" font-size="10.5" text-anchor="middle" fill="#57606A">VARIANT · append-only</text>
+
+  <!-- RAW -> STAGING -->
+  <path d="M1270,215 C1320,215 1330,175 1378,175" fill="none" stroke="#24292F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1325" y="184" font-size="10.5" text-anchor="middle" fill="#57606A">stream</text>
+  <text x="1325" y="207" font-size="10.5" text-anchor="middle" fill="#57606A">_STG</text>
+
+  <!-- STAGING -->
+  <rect x="1380" y="125" width="180" height="100" rx="8" fill="#FFFFFF" stroke="#29B5E8" stroke-width="1.8"/>
+  <text x="1470" y="153" font-size="14" font-weight="700" text-anchor="middle" fill="#11567F">STAGING</text>
+  <text x="1470" y="173" font-size="12" text-anchor="middle" fill="#24292F">CUSTOMERS</text>
+  <text x="1470" y="191" font-size="11" text-anchor="middle" fill="#57606A">MERGE latest event per id</text>
+  <text x="1470" y="208" font-size="11" text-anchor="middle" fill="#57606A">= current state</text>
+
+  <!-- RAW -> HISTORY -->
+  <path d="M1270,285 C1320,285 1330,335 1378,335" fill="none" stroke="#24292F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1325" y="300" font-size="10.5" text-anchor="middle" fill="#57606A">stream</text>
+  <text x="1325" y="324" font-size="10.5" text-anchor="middle" fill="#57606A">_HIST</text>
+
+  <!-- HISTORY -->
+  <rect x="1380" y="285" width="180" height="100" rx="8" fill="#FFFFFF" stroke="#29B5E8" stroke-width="1.8"/>
+  <text x="1470" y="313" font-size="14" font-weight="700" text-anchor="middle" fill="#11567F">HISTORY</text>
+  <text x="1470" y="333" font-size="12" text-anchor="middle" fill="#24292F">CUSTOMERS_SCD2</text>
+  <text x="1470" y="351" font-size="11" text-anchor="middle" fill="#57606A">every version · valid_from/to</text>
+  <text x="1470" y="368" font-size="11" text-anchor="middle" fill="#57606A">deletes kept (is_deleted)</text>
+
+  <!-- tasks + warehouse -->
+  <rect x="1100" y="430" width="460" height="54" rx="8" fill="#FFFFFF" stroke="#8C959F" stroke-width="1.4"/>
+  <text x="1330" y="452" font-size="12.5" font-weight="600" text-anchor="middle" fill="#24292F">Tasks · every 1 min WHEN SYSTEM$STREAM_HAS_DATA</text>
+  <text x="1330" y="471" font-size="11" text-anchor="middle" fill="#57606A">MERGE_CUSTOMERS_TASK · APPLY_CUSTOMERS_SCD2_TASK (created suspended)</text>
+  <path d="M1470,430 L1470,388" fill="none" stroke="#8C959F" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrowGrey)"/>
+  <text x="1330" y="512" font-size="11" text-anchor="middle" fill="#57606A">Warehouse CDC_WH · STANDARD XS · auto-suspend 60 s · role CDC_ROLE · user CDC_CONNECTOR (key-pair)</text>
+
+  <!-- legend -->
+  <line x1="30" y1="612" x2="70" y2="612" stroke="#24292F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="80" y="616" font-size="12" fill="#24292F">data flow</text>
+  <line x1="170" y1="612" x2="210" y2="612" stroke="#8C959F" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrowGrey)"/>
+  <text x="220" y="616" font-size="12" fill="#24292F">runs / manages / reads</text>
+  <text x="1570" y="616" font-size="11" text-anchor="end" fill="#8C959F">op: r = snapshot · c = insert · u = update · d = delete</text>
+</svg>
