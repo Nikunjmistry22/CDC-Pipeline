@@ -1,0 +1,23 @@
+{
+  "name": "CDC Pipeline (Postgres -> Debezium -> Kafka -> Snowflake)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  // 2-core / 8 GB is enough for the whole stack and uses the fewest free core-hours.
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb"
+  },
+  "forwardPorts": [8080, 8083],
+  "portsAttributes": {
+    "8080": { "label": "Kafka UI", "onAutoForward": "notify" },
+    "8083": { "label": "Kafka Connect REST", "onAutoForward": "silent" }
+  },
+  "postCreateCommand": "sudo apt-get update -qq && sudo apt-get install -y -qq jq; test -f .env || cp .env.example .env",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-azuretools.vscode-docker"]
+    }
+  }
+}
